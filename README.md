@@ -17,6 +17,7 @@ A ready-to-use PowerShell service for the **au2mator Self-Service Portal**: back
 
 ## Requirements
 
+- au2mator 5.0.8 or later for the au2mator Hook (default, `$a2m_useau2matorHook = $true`). With older versions set `$a2m_useau2matorHook = $false`; the script then reads the request data from the au2mator database.
 - au2mator Self-Service Portal with the PowerShell runner configured (see *Getting Started*).
 - PowerShell modules: `ActiveDirectory`, `SharePointPnPPowerShellOnline`.
 - Access to the **Microsoft Graph API** with an app registration in Microsoft Entra ID.
@@ -34,6 +35,8 @@ A ready-to-use PowerShell service for the **au2mator Self-Service Portal**: back
 
 - v 1.0 Initial Release
 - Initial release: 13.08.2020, last update: 13.08.2020
+- v 2.0 Migrated to Code Template V 2.0 (au2mator Hook, `a2m_` variables, KeyVault/Stored/Other authentication, multi-language mails), 07.12.2026
+- v 2.1 Bugfixes, 07.12.2026
 
 ## FAQ
 
