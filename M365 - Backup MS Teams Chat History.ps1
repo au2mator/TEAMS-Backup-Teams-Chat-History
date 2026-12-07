@@ -7,6 +7,7 @@
 # v 1.0 Initial Release
 # v 2.0 Migrated to Code Template V 2.0 (au2mator Hook, a2m_ variables, KeyVault/Stored/Other authentication,
 #       multi language mails via Graph API or SMTP, log levels)
+# v 2.1 Bugfixes: additional recipients separated by ";" are split correctly
 #
 # Init Release: 13.08.2020
 # Last Update: 07.12.2026
@@ -1190,7 +1191,8 @@ try {
     try {
         if ($c_AddRecipients -ne "") {
             Write-au2matorLog -Type INFO -Text "Additional Recipients selected"
-            if ($c_AddRecipients -like '*;*') { $Split = $c_AddRecipients }else { $Split = $c_AddRecipients.split(";") }
+            # Fix v2.1: condition was inverted (a recipient list with ";" was not split)
+            if ($c_AddRecipients -like '*;*') { $Split = $c_AddRecipients.split(";") }else { $Split = $c_AddRecipients }
             foreach ($R in $Split) {
                 Write-au2matorLog -Type INFO -Text "Get Mail from $R"
                 $User = Get-ADUser -Identity $R -Properties  mail
